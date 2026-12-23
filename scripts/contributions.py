@@ -76,12 +76,11 @@ def render(calendar):
         for day in week["contributionDays"]:
             date = day["date"]
             month = date[:7]
-            if month not in months:
+            if month not in months and x - last_month_x >= 41:
                 months.add(month)
-                if x - last_month_x >= 41:
-                    label = MONTHS[int(date[5:7]) - 1]
-                    svg.append(f'<text x="{x:.1f}" y="54">{label}</text>')
-                    last_month_x = x
+                label = MONTHS[int(date[5:7]) - 1]
+                svg.append(f'<text x="{x:.1f}" y="54">{label}</text>')
+                last_month_x = x
             y = top + step * day["weekday"]
             color = LEVELS[day["contributionLevel"]]
             count = day["contributionCount"]
@@ -92,7 +91,7 @@ def render(calendar):
 
     # Keep the calendar legible throughout the scan. Motion is decorative.
     svg.append(f'<rect class="motion" x="{left}" y="60" width="{size}" height="109" rx="3" fill="#d0eac2" opacity=".12"><animate attributeName="x" values="{left};{left + graph_width - size:.1f}" dur="12s" repeatCount="indefinite"/></rect>')
-    svg.append(f'<text x="24" y="201">{first_date} — {last_date}</text>')
+    svg.append(f'<text x="24" y="201">{first_date} to {last_date}</text>')
     svg.append('<text x="732" y="201">LESS</text>')
     for index, color in enumerate(LEVELS.values()):
         svg.append(f'<rect x="772" y="192" transform="translate({index * 16})" width="11" height="11" rx="2" fill="{color}"/>')
