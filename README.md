@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36770134/README.md)
 <p align="center">
   <img src="assets/engineering-diff.svg" width="920" alt="Subham Raj, Senior Frontend Engineer. At TRM Labs, graph plot matching on 1,600 elements went from 15.5 seconds to 14 milliseconds. Eight years of frontend experience, 580+ merged PRs at TRM Labs, and an approximately 85% reduction in the initial bundle." />
 </p>
