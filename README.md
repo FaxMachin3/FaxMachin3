@@ -1,13 +1,13 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 359px)" srcset="assets/engineering-diff-mobile.svg" width="220" height="160" />
-    <source media="(max-width: 413px)" srcset="assets/engineering-diff-mobile.svg" width="260" height="189" />
-    <source media="(max-width: 479px)" srcset="assets/engineering-diff-mobile.svg" width="300" height="218" />
-    <source media="(max-width: 767px)" srcset="assets/engineering-diff-mobile.svg" width="420" height="305" />
-    <source media="(max-width: 899px)" srcset="assets/engineering-diff-mobile.svg" width="380" height="276" />
-    <source media="(max-width: 1100px)" srcset="assets/engineering-diff.svg" width="552" height="180" />
-    <source media="(max-width: 1279px)" srcset="assets/engineering-diff.svg" width="690" height="225" />
-    <img src="assets/engineering-diff.svg" width="828" height="270" loading="eager" alt="Subham Raj, Senior Frontend Engineer. At TRM Labs, graph plot matching on 1,600 elements went from 15.5 seconds to 14 milliseconds. Eight years of frontend experience, 580+ merged PRs at TRM Labs, and an approximately 85% reduction in the initial bundle." />
+    <source media="(max-width: 359px)" srcset="assets/engineering-diff-mobile-adaptive.svg" width="220" height="160" />
+    <source media="(max-width: 413px)" srcset="assets/engineering-diff-mobile-adaptive.svg" width="260" height="189" />
+    <source media="(max-width: 479px)" srcset="assets/engineering-diff-mobile-adaptive.svg" width="300" height="218" />
+    <source media="(max-width: 767px)" srcset="assets/engineering-diff-mobile-adaptive.svg" width="420" height="305" />
+    <source media="(max-width: 899px)" srcset="assets/engineering-diff-mobile-adaptive.svg" width="380" height="276" />
+    <source media="(max-width: 1100px)" srcset="assets/engineering-diff-adaptive.svg" width="552" height="180" />
+    <source media="(max-width: 1279px)" srcset="assets/engineering-diff-adaptive.svg" width="690" height="225" />
+    <img src="assets/engineering-diff-adaptive.svg" width="828" height="270" loading="eager" alt="Subham Raj, Senior Frontend Engineer. At TRM Labs, graph plot matching on 1,600 elements went from 15.5 seconds to 14 milliseconds. Eight years of frontend experience, 580+ merged PRs at TRM Labs, and an approximately 85% reduction in the initial bundle." />
   </picture>
 </p>
 
@@ -53,3 +53,4 @@ I've written about some of that work on my portfolio, including [graph performan
 </p>
 
 [Browse all repositories →](https://github.com/FaxMachin3?tab=repositories)
+
