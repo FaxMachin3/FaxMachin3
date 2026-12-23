@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="142" viewBox="0 0 920 142" role="img" aria-labelledby="title">
+  <title id="title">Contribution calendar awaiting its first GitHub Actions run</title>
+  <rect x="1" y="1" width="918" height="140" rx="7" fill="#171916" stroke="#6f7469"/>
+  <path d="M24 38H896" stroke="#3e453b"/>
+  <g font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="12" fill="#a8ad9b">
+    <text x="24" y="25">CONTRIBUTION HISTORY</text>
+    <text x="896" y="25" text-anchor="end">AWAITING DATA</text>
+    <text x="460" y="79" text-anchor="middle" font-size="16" fill="#d0eac2">Waiting for first workflow run</text>
+    <text x="460" y="100" text-anchor="middle">The contribution calendar will appear here.</text>
+  </g>
+</svg>
