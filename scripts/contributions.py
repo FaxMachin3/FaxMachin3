@@ -1,13 +1,17 @@
 """Render a GitHub contribution calendar as a lightweight, animated SVG."""
 
+import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.sax.saxutils import escape
 
 
-DESTINATION = Path(__file__).resolve().parents[1] / "assets" / "contributions.svg"
+ROOT = Path(__file__).resolve().parents[1]
+CALENDAR_REFERENCE = re.compile(r'(\b(?:src|srcset)=")assets/(contributions(?:-mobile)?(?:-[0-9a-f]{16})?\.svg)(")')
+VERSIONED_FILENAME = re.compile(r"contributions(?:-mobile)?-[0-9a-f]{16}\.svg")
 LEVELS = {
     "NONE": "#2a3428",
     "FIRST_QUARTILE": "#455b3b",
@@ -99,6 +103,103 @@ def render(calendar):
     return "\n".join(svg) + "\n"
 
 
+def render_mobile(calendar):
+    """Stack the full contribution year into two rows for narrow screens."""
+    weeks = calendar["weeks"]
+    total = calendar["totalContributions"]
+    first_date = weeks[0]["contributionDays"][0]["date"]
+    last_date = weeks[-1]["contributionDays"][-1]["date"]
+    left, step, size = 27, 10.3, 8.5
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" viewBox="0 0 320 260" role="img" aria-labelledby="title">',
+        f'<title id="title">{total:,} GitHub contributions from {first_date} through {last_date}</title>',
+        '<style>@media (prefers-reduced-motion: reduce) { .motion { display: none; } }</style>',
+        '<rect x="1" y="1" width="318" height="258" rx="6" fill="#171916" stroke="#6f7469"/>',
+        '<path d="M12 28H308M12 231H308" stroke="#3e453b"/>',
+        '<g font-family="\'Cascadia Mono\', Consolas, \'Liberation Mono\', monospace" font-size="9" fill="#a8ad9b">',
+        '<text x="12" y="18">CONTRIBUTION HISTORY</text>',
+        f'<text x="308" y="18" text-anchor="end" fill="#d0eac2">{total:,} CONTRIBUTIONS</text>',
+    ]
+
+    # There are at most 54 calendar weeks, including partial weeks at the ends.
+    midpoint = (len(weeks) + 1) // 2
+    for row, block in enumerate((weeks[:midpoint], weeks[midpoint:])):
+        if not block:
+            continue
+        top = 58 + row * 100
+        start = block[0]["contributionDays"][0]["date"]
+        end = block[-1]["contributionDays"][-1]["date"]
+        svg.append(f'<text x="12" y="{top - 21}">{start} to {end}</text>')
+        months = set()
+        last_month_x = -100
+        for column, week in enumerate(block):
+            x = left + column * step
+            for day in week["contributionDays"]:
+                date = day["date"]
+                month = date[:7]
+                if month not in months and x - last_month_x >= 30:
+                    months.add(month)
+                    label = MONTHS[int(date[5:7]) - 1]
+                    svg.append(f'<text x="{x:.1f}" y="{top - 5}">{label}</text>')
+                    last_month_x = x
+                y = top + day["weekday"] * step
+                color = LEVELS[day["contributionLevel"]]
+                count = day["contributionCount"]
+                svg.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="1.5" fill="{color}"><title>{escape(date)}: {count} contributions</title></rect>')
+        for weekday, label in ((1, "M"), (3, "W"), (5, "F")):
+            y = top + weekday * step + 7
+            svg.append(f'<text x="13" y="{y:.1f}">{label}</text>')
+        end_x = left + step * (len(block) - 1)
+        svg.append(f'<rect class="motion" x="{left}" y="{top - 2}" width="{size}" height="74" rx="2" fill="#d0eac2" opacity=".12"><animate attributeName="x" values="{left};{end_x:.1f}" dur="12s" repeatCount="indefinite"/></rect>')
+
+    svg.append('<text x="12" y="248">LESS</text>')
+    for index, color in enumerate(LEVELS.values()):
+        svg.append(f'<rect x="{45 + index * 12}" y="240" width="8" height="8" rx="1.5" fill="{color}"/>')
+    svg.append('<text x="109" y="248">MORE</text>')
+    svg.append('<text x="308" y="248" text-anchor="end">COMPLETE YEAR</text></g></svg>')
+    return "\n".join(svg) + "\n"
+
+
+def publish_calendar(desktop_svg, mobile_svg, root=ROOT):
+    """Give the changed calendar pair new URLs and update its README references."""
+    assets = root / "assets"
+    readme_path = root / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    matches = list(CALENDAR_REFERENCE.finditer(readme))
+    if not matches:
+        raise ValueError("Expected a contribution calendar image in README.md")
+
+    previous_filenames = {match.group(2) for match in matches}
+    desktop_content = desktop_svg.encode("utf-8")
+    mobile_content = mobile_svg.encode("utf-8")
+    digest = hashlib.sha256(desktop_content + b"\0" + mobile_content).hexdigest()[:16]
+    desktop_filename = f"contributions-{digest}.svg"
+    mobile_filename = f"contributions-mobile-{digest}.svg"
+
+    def replace_reference(match):
+        filename = mobile_filename if match.group(2).startswith("contributions-mobile") else desktop_filename
+        return f'{match.group(1)}assets/{filename}{match.group(3)}'
+
+    updated_readme = CALENDAR_REFERENCE.sub(replace_reference, readme)
+
+    # Keep the original URLs current for existing direct links, too.
+    (assets / "contributions.svg").write_bytes(desktop_content)
+    (assets / "contributions-mobile.svg").write_bytes(mobile_content)
+    (assets / desktop_filename).write_bytes(desktop_content)
+    (assets / mobile_filename).write_bytes(mobile_content)
+    if updated_readme != readme:
+        readme_path.write_text(updated_readme, encoding="utf-8")
+
+        # Retain the previously referenced image while cached README pages expire.
+        retained = previous_filenames | {desktop_filename, mobile_filename}
+        for path in assets.glob("contributions-*.svg"):
+            if VERSIONED_FILENAME.fullmatch(path.name) and path.name not in retained:
+                path.unlink()
+
+    print(f"Desktop calendar: assets/{desktop_filename}")
+    print(f"Mobile calendar: assets/{mobile_filename}")
+
+
 if __name__ == "__main__":
     calendar = fetch_calendar(os.environ.get("PROFILE_LOGIN", "FaxMachin3"), os.environ["GITHUB_TOKEN"])
-    DESTINATION.write_text(render(calendar), encoding="utf-8")
+    publish_calendar(render(calendar), render_mobile(calendar))
