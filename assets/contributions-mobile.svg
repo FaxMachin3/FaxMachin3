@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" viewBox="0 0 320 260" role="img" aria-labelledby="title">
-<title id="title">200 GitHub contributions from 2025-12-21 through 2026-12-23</title>
-<style>@media (prefers-reduced-motion: reduce) { .motion { display: none; } }</style>
+<title id="title">202 GitHub contributions from 2025-12-21 through 2026-12-23</title>
+<style>
+@media (prefers-color-scheme: light) {
+  [fill="#171916"] { fill: #f8f7f2; }
+  [stroke="#6f7469"] { stroke: #b2b9a9; }
+  [stroke="#3e453b"] { stroke: #d1d7c9; }
+  [fill="#a8ad9b"] { fill: #4e5d4a; }
+  [fill="#d0eac2"] { fill: #2f6133; }
+  [fill="#2a3428"] { fill: #e5e9df; }
+  [fill="#455b3b"] { fill: #b8d2aa; }
+  [fill="#628052"] { fill: #83b36f; }
+  [fill="#87b170"] { fill: #538f45; }
+  [fill="#a9da91"] { fill: #2d6732; }
+}
+@media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+</style>
 <rect x="1" y="1" width="318" height="258" rx="6" fill="#171916" stroke="#6f7469"/>
 <path d="M12 28H308M12 231H308" stroke="#3e453b"/>
 <g font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="9" fill="#a8ad9b">
 <text x="12" y="18">CONTRIBUTION HISTORY</text>
-<text x="308" y="18" text-anchor="end" fill="#d0eac2">200 CONTRIBUTIONS</text>
+<text x="308" y="18" text-anchor="end" fill="#d0eac2">202 CONTRIBUTIONS</text>
 <text x="12" y="37">2025-12-21 to 2026-06-27</text>
 <text x="27.0" y="53">Dec</text>
 <rect x="27.0" y="58.0" width="8.5" height="8.5" rx="1.5" fill="#2a3428"><title>2025-12-21: 0 contributions</title></rect>
@@ -393,7 +407,7 @@
 <rect x="284.5" y="158.0" width="8.5" height="8.5" rx="1.5" fill="#455b3b"><title>2026-12-20: 2 contributions</title></rect>
 <rect x="284.5" y="168.3" width="8.5" height="8.5" rx="1.5" fill="#2a3428"><title>2026-12-21: 0 contributions</title></rect>
 <rect x="284.5" y="178.6" width="8.5" height="8.5" rx="1.5" fill="#455b3b"><title>2026-12-22: 1 contributions</title></rect>
-<rect x="284.5" y="188.9" width="8.5" height="8.5" rx="1.5" fill="#628052"><title>2026-12-23: 14 contributions</title></rect>
+<rect x="284.5" y="188.9" width="8.5" height="8.5" rx="1.5" fill="#628052"><title>2026-12-23: 16 contributions</title></rect>
 <text x="13" y="175.3">M</text>
 <text x="13" y="195.9">W</text>
 <text x="13" y="216.5">F</text>

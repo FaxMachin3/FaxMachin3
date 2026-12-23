@@ -41,14 +41,14 @@ I've written about some of that work on my portfolio, including [graph performan
 
 <p align="center">
   <picture>
-    <source media="(max-width: 359px)" srcset="assets/contributions-mobile-59cbb894c08a5834.svg" width="220" height="179" />
-    <source media="(max-width: 413px)" srcset="assets/contributions-mobile-59cbb894c08a5834.svg" width="260" height="211" />
-    <source media="(max-width: 479px)" srcset="assets/contributions-mobile-59cbb894c08a5834.svg" width="300" height="244" />
-    <source media="(max-width: 767px)" srcset="assets/contributions-mobile-59cbb894c08a5834.svg" width="420" height="341" />
-    <source media="(max-width: 899px)" srcset="assets/contributions-mobile-59cbb894c08a5834.svg" width="380" height="309" />
-    <source media="(max-width: 1100px)" srcset="assets/contributions-59cbb894c08a5834.svg" width="552" height="127" />
-    <source media="(max-width: 1279px)" srcset="assets/contributions-59cbb894c08a5834.svg" width="690" height="159" />
-    <img src="assets/contributions-59cbb894c08a5834.svg" width="828" height="191" loading="eager" alt="GitHub contribution calendar with an animated scan line. Data refreshes weekly." />
+    <source media="(max-width: 359px)" srcset="assets/contributions-mobile-b859a5c39c851c0c.svg" width="220" height="179" />
+    <source media="(max-width: 413px)" srcset="assets/contributions-mobile-b859a5c39c851c0c.svg" width="260" height="211" />
+    <source media="(max-width: 479px)" srcset="assets/contributions-mobile-b859a5c39c851c0c.svg" width="300" height="244" />
+    <source media="(max-width: 767px)" srcset="assets/contributions-mobile-b859a5c39c851c0c.svg" width="420" height="341" />
+    <source media="(max-width: 899px)" srcset="assets/contributions-mobile-b859a5c39c851c0c.svg" width="380" height="309" />
+    <source media="(max-width: 1100px)" srcset="assets/contributions-b859a5c39c851c0c.svg" width="552" height="127" />
+    <source media="(max-width: 1279px)" srcset="assets/contributions-b859a5c39c851c0c.svg" width="690" height="159" />
+    <img src="assets/contributions-b859a5c39c851c0c.svg" width="828" height="191" loading="eager" alt="GitHub contribution calendar with an animated scan line. Data refreshes weekly." />
   </picture>
 </p>
 
