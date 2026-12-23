@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" role="img" aria-labelledby="title description">
+  <title id="title">Subham Raj | Senior Frontend Engineer</title>
+  <desc id="description">An illustrated Git diff highlights production graph plot matching, reduced from 15.5 seconds to 14 milliseconds on 1,600 elements at TRM Labs. Eight years of experience, 580+ merged PRs at TRM Labs, and an approximately 85% smaller initial bundle from route-level code splitting.</desc>
+  <defs>
+    <linearGradient id="diff-glow" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#a9da91" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#a9da91" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#a9da91" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="added-line"><rect x="24" y="198" width="872" height="35" rx="3"/></clipPath>
+  </defs>
+  <style>
+    .mono { font-family: 'Cascadia Mono', Consolas, 'Liberation Mono', monospace; }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+  @media (prefers-color-scheme: light) {
+    [fill="#171916"] { fill: #f8f7f2; }
+    [fill="#a8ad9b"] { fill: #4e5d4a; }
+    [fill="#f4f0e6"] { fill: #263128; }
+    [fill="#bbc4ad"] { fill: #425341; }
+    [fill="#2d231f"] { fill: #faece7; }
+    [fill="#e9a482"] { fill: #a04332; }
+    [fill="#e9c1ad"] { fill: #783b2d; }
+    [fill="#253424"] { fill: #e6f0e1; }
+    [fill="#a9da91"] { fill: #367139; }
+    [fill="#d0eac2"] { fill: #28572d; }
+    [stroke="#6f7469"] { stroke: #b2b9a9; }
+    [stroke="#3e453b"] { stroke: #d1d7c9; }
+    [stroke="#694b3c"] { stroke: #d5a99b; }
+    [stroke="#496a43"] { stroke: #a2b998; }
+    [stop-color="#a9da91"] { stop-color: #367139; }
+  }
+  </style>
+  <rect x="1" y="1" width="918" height="298" rx="7" fill="#171916" stroke="#6f7469"/>
+  <g class="mono" fill="#a8ad9b" font-size="13">
+    <text x="24" y="34">$ git show subham-raj --stat</text>
+    <text x="896" y="34" text-anchor="end">FaxMachin3</text>
+  </g>
+  <path d="M24 47H896" stroke="#3e453b"/>
+  <text x="23" y="105" font-family="'Segoe UI', Arial, sans-serif" font-size="49" font-weight="700" fill="#f4f0e6">Subham Raj</text>
+  <text class="mono" x="25" y="134" font-size="15" fill="#bbc4ad">Senior Frontend Engineer / performance &amp; architecture</text>
+
+  <g class="mono">
+    <rect x="24" y="157" width="872" height="35" rx="3" fill="#2d231f" stroke="#694b3c"/>
+    <text x="38" y="179" font-size="19" font-weight="700" fill="#e9a482">−</text>
+    <text x="64" y="179" font-size="15" fill="#e9c1ad">15.5 seconds of graph plot matching</text>
+
+    <rect x="24" y="198" width="872" height="35" rx="3" fill="#253424" stroke="#496a43"/>
+    <g class="motion" clip-path="url(#added-line)">
+      <rect x="-130" y="199" width="130" height="33" fill="url(#diff-glow)">
+        <animate attributeName="x" values="-130;-130;920;920" keyTimes="0;.16;.57;1" dur="10s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <text x="38" y="220" font-size="19" font-weight="700" fill="#a9da91">+</text>
+    <text x="64" y="220" font-size="15" fill="#d0eac2">14 milliseconds on 1,600 elements</text>
+
+    <text x="24" y="263" font-size="11" fill="#a8ad9b">8 YRS   ·   580+ MERGED PRs AT TRM LABS   ·   ~85% INITIAL BUNDLE REDUCTION</text>
+  </g>
+  <rect class="motion" x="890" y="257" width="6" height="12" fill="#a9da91">
+    <animate attributeName="opacity" values="1;1;.2;.2;1" keyTimes="0;.45;.5;.95;1" dur="2.8s" repeatCount="indefinite"/>
+  </rect>
+</svg>
