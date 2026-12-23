@@ -21,6 +21,24 @@ LEVELS = {
 }
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
+# SVGs inherit the color scheme from the embedding GitHub page. Keep the dark
+# attributes as a fallback and change only paint values in light mode.
+CALENDAR_STYLES = """<style>
+@media (prefers-color-scheme: light) {
+  [fill="#171916"] { fill: #f8f7f2; }
+  [stroke="#6f7469"] { stroke: #b2b9a9; }
+  [stroke="#3e453b"] { stroke: #d1d7c9; }
+  [fill="#a8ad9b"] { fill: #4e5d4a; }
+  [fill="#d0eac2"] { fill: #2f6133; }
+  [fill="#2a3428"] { fill: #e5e9df; }
+  [fill="#455b3b"] { fill: #b8d2aa; }
+  [fill="#628052"] { fill: #83b36f; }
+  [fill="#87b170"] { fill: #538f45; }
+  [fill="#a9da91"] { fill: #2d6732; }
+}
+@media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+</style>"""
+
 QUERY = """
 query Calendar($login: String!) {
   user(login: $login) {
@@ -66,7 +84,7 @@ def render(calendar):
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">',
         f'<title id="title">{total:,} GitHub contributions from {first_date} through {last_date}</title>',
-        '<style>@media (prefers-reduced-motion: reduce) { .motion { display: none; } }</style>',
+        CALENDAR_STYLES,
         '<rect x="1" y="1" width="918" height="210" rx="7" fill="#171916" stroke="#6f7469"/>',
         '<path d="M24 38H896M24 183H896" stroke="#3e453b"/>',
         '<g font-family="\'Cascadia Mono\', Consolas, \'Liberation Mono\', monospace" font-size="11" fill="#a8ad9b">',
@@ -113,7 +131,7 @@ def render_mobile(calendar):
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" viewBox="0 0 320 260" role="img" aria-labelledby="title">',
         f'<title id="title">{total:,} GitHub contributions from {first_date} through {last_date}</title>',
-        '<style>@media (prefers-reduced-motion: reduce) { .motion { display: none; } }</style>',
+        CALENDAR_STYLES,
         '<rect x="1" y="1" width="318" height="258" rx="6" fill="#171916" stroke="#6f7469"/>',
         '<path d="M12 28H308M12 231H308" stroke="#3e453b"/>',
         '<g font-family="\'Cascadia Mono\', Consolas, \'Liberation Mono\', monospace" font-size="9" fill="#a8ad9b">',
